@@ -60,7 +60,7 @@ button with an external-site link.
    - File: `index.html`, in the existing Settings → Help section near the
      User Guide, Privacy Notice, and Terms links (currently around lines
      700–730).
-   - Add a simple `Contact Support` link to `mailto:Reachout@nrvisits.org`.
+   - Add a simple `Contact Support` link to `mailto:grasvenier@gmail.com`.
    - Reason: This is an explicit placement decision. It does not change the
      PWA origin or persisted app data.
 
