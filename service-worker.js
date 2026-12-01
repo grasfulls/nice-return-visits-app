@@ -1,6 +1,6 @@
-const BUILD_REVISION = "sha256:0be641ef161b5f670e115d11dc644a82a29734db5e2eea4aa18b042a827079e7";
+const BUILD_REVISION = "sha256:a118bdf9812c817cf9b14e55d73d99fad96147e565609ba47390f8371251f659";
 const CACHE_NAME = `return-visits-shell-${BUILD_REVISION.slice(7)}`;
-const RELEASE_VERSION = "0.9.100";
+const RELEASE_VERSION = "0.9.101";
 const APP_SHELL = [
   "./",
   "./index.html",

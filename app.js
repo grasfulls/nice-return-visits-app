@@ -16,8 +16,8 @@ const ENCRYPTION_META_KEY = "encryption-meta";
 // Set to true to require a passphrase when no encryption has been set up yet.
 // Applies to newly created passphrases only; existing 8+ character ones still unlock.
 const MIN_PASSPHRASE_LENGTH = 12;
-const APP_VERSION = "0.9.100";
-const APP_BUILD_REVISION = "sha256:0be641ef161b5f670e115d11dc644a82a29734db5e2eea4aa18b042a827079e7";
+const APP_VERSION = "0.9.101";
+const APP_BUILD_REVISION = "sha256:a118bdf9812c817cf9b14e55d73d99fad96147e565609ba47390f8371251f659";
 const appText = (key, fallback, vars) =>
   window.NRVI18n?.t(key, vars, fallback) || fallback;
 const publicVersionHistoryUrl = (version, language) => {
@@ -10342,10 +10342,10 @@ const initializeApp = async () => {
       const lastVisitDate = lastNote
         ? new Date(lastNote.rawDate || lastNote.date)
         : null;
-      const lastVisitHtml =
+      const lastVisitInfoHtml =
         lastVisitDate && !Number.isNaN(lastVisitDate.getTime())
-          ? `<br><small>${escapeHtml(appText("contacts.lastVisit", `Last visit: ${lastVisitDate.toLocaleDateString()}`, { date: lastVisitDate.toLocaleDateString() }))} • ${escapeHtml(appText("contacts.visitCount", `${sortedNotes.length} visit note${sortedNotes.length === 1 ? "" : "s"}`, { count: sortedNotes.length }))}</small>`
-          : `<br><small style="color: #888;">${escapeHtml(appText("contacts.noVisits", "No visit notes yet"))}</small>`;
+          ? `<small>${escapeHtml(appText("contacts.lastVisit", `Last visit: ${lastVisitDate.toLocaleDateString()}`, { date: lastVisitDate.toLocaleDateString() }))} • ${escapeHtml(appText("contacts.visitCount", `${sortedNotes.length} visit note${sortedNotes.length === 1 ? "" : "s"}`, { count: sortedNotes.length }))}</small>`
+          : `<small style="color: #888;">${escapeHtml(appText("contacts.noVisits", "No visit notes yet"))}</small>`;
       const lastNoteText = lastNote && (lastNote.text || "").trim();
       const lastNoteHtml = lastNoteText
         ? `<br><small class="card-last-note">${escapeHtml(lastNoteText.length > 140 ? lastNoteText.slice(0, 140) + "…" : lastNoteText)}</small>`
@@ -10372,6 +10372,13 @@ const initializeApp = async () => {
       const navigateLabel = appText("contacts.navigate", `Navigate to ${fullName}`, { name: fullName });
       const shareLabel = appText("contacts.share", `Share ${fullName}`, { name: fullName });
       const addVisit = escapeHtml(appText("contacts.addVisit", "Add a visit"));
+      const viewLastVisitLabel = escapeHtml(
+        appText("contacts.viewLastVisit", `View the full last visit note for ${fullName}`, { name: fullName }),
+      );
+      // The whole Last visit summary is one large tap target when a visit exists.
+      const lastVisitSectionHtml = lastNote
+        ? `<button type="button" class="card-last-visit" data-contact-action="last-visit" data-contact-id="${escapeHtml(String(contact.id))}" title="${viewLastVisitLabel}" aria-label="${viewLastVisitLabel}">${lastVisitInfoHtml}${lastNoteHtml}</button>`
+        : `<br>${lastVisitInfoHtml}`;
       if (contact.workingNeedDesignation) {
         card.classList.add("has-working-need-marker");
       }
@@ -10384,8 +10391,7 @@ const initializeApp = async () => {
                 ${contact.phone ? `<small>${escapeHtml(appText("contacts.phoneValue", `Phone: ${contact.phone}`, { value: contact.phone }))}</small><br>` : ""}
                 ${contact.email ? `<small>${escapeHtml(appText("contacts.emailValue", `Email: ${contact.email}`, { value: contact.email }))}</small><br>` : ""}
                 <span>${escapeHtml(appText("contacts.daysSince", "Days Since Last Contact:"))} <strong>${escapeHtml(appText("contacts.dayCount", `${status.days} days`, { count: status.days }))}</strong> (${escapeHtml(getStatusDisplay(status))})</span>
-                ${lastVisitHtml}
-                ${lastNoteHtml}
+                ${lastVisitSectionHtml}
                 ${noteMatchHtml}
                 <div class="card-actions">
                     <button class="btn-icon" data-contact-action="quick-visit" data-contact-id="${escapeHtml(String(contact.id))}" title="${addVisit}" aria-label="${addVisit}"><span class="btn-add-visit">${escapeHtml(appText("contacts.addVisitLine1", "ADD"))}<br>${escapeHtml(appText("contacts.addVisitLine2", "VISIT"))}</span></button>
@@ -10401,6 +10407,8 @@ const initializeApp = async () => {
           const id = button.dataset.contactId;
           if (button.dataset.contactAction === "quick-visit") {
             window.addQuickVisit(id);
+          } else if (button.dataset.contactAction === "last-visit") {
+            window.showLastVisitNote(id);
           } else if (button.dataset.contactAction === "edit") {
             window.editContact(id);
           } else if (button.dataset.contactAction === "share") {
@@ -11298,6 +11306,42 @@ const initializeApp = async () => {
       noteBox.focus();
     }, 150);
   };
+
+  const lastVisitDialog = document.getElementById("last-visit-dialog");
+  window.showLastVisitNote = (contactId) => {
+    const contact = contacts.find((c) => c.id == contactId);
+    if (!contact) return;
+    const sortedNotes = [...(contact.notesHistory || [])].sort(
+      (a, b) => new Date(b.rawDate || b.date) - new Date(a.rawDate || a.date),
+    );
+    const lastNote = sortedNotes[0];
+    if (!lastNote) return;
+    document.getElementById("last-visit-contact-name").textContent =
+      `${contact.firstName} ${contact.lastName || ""}`.trim();
+    const lastVisitDate = new Date(lastNote.rawDate || lastNote.date);
+    const details = [];
+    if (!Number.isNaN(lastVisitDate.getTime())) {
+      details.push(appText("contacts.lastVisit", `Last visit: ${lastVisitDate.toLocaleDateString()}`, { date: lastVisitDate.toLocaleDateString() }));
+    }
+    details.push(appText("contacts.visitCount", `${sortedNotes.length} visit note${sortedNotes.length === 1 ? "" : "s"}`, { count: sortedNotes.length }));
+    document.getElementById("last-visit-meta").textContent = details.join(" • ");
+    // Always the complete note text, never the truncated card preview.
+    const noteText = (lastNote.text || "").trim();
+    const noteBox = document.getElementById("last-visit-note-text");
+    noteBox.textContent =
+      noteText || appText("visits.noNoteText", "No note was recorded for this visit.");
+    noteBox.classList.toggle("last-visit-note-empty", !noteText);
+    lastVisitDialog.dataset.contactId = String(contact.id);
+    lastVisitDialog.showModal();
+  };
+  document.getElementById("last-visit-add-visit").addEventListener("click", () => {
+    const contactId = lastVisitDialog.dataset.contactId;
+    lastVisitDialog.close();
+    if (contactId) window.addQuickVisit(contactId);
+  });
+  document.getElementById("last-visit-close").addEventListener("click", () => {
+    lastVisitDialog.close();
+  });
 
   // Inline Visit Log Editor Functions
   window.deleteVisitLog = async (contactId, logId) => {

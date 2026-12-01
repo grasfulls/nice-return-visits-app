@@ -1471,6 +1471,52 @@ main {
     margin-top: 0;
 }
 
+#last-visit-dialog {
+    width: calc(100% - 40px);
+    max-width: 420px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    border: none;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+#last-visit-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#last-visit-dialog h2 {
+    margin-top: 0;
+}
+
+.last-visit-contact-name {
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+.last-visit-meta {
+    margin: 0 0 12px;
+    color: #59636e;
+    font-size: 0.9rem;
+}
+
+.last-visit-note-text {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.last-visit-note-empty {
+    color: #888;
+    font-style: italic;
+}
+
+#last-visit-dialog .restore-dialog-actions {
+    margin-top: 20px;
+}
+
 #contact-print-dialog {
     width: calc(100% - 40px);
     max-width: 420px;
@@ -1693,6 +1739,25 @@ textarea {
 .card-last-note {
     color: #495057;
     font-style: italic;
+}
+
+.card-last-visit {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+
+.card-last-visit:hover,
+.card-last-visit:focus-visible {
+    background: #e2e8f0;
 }
 
 .card-actions {

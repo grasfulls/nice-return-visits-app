@@ -414,6 +414,7 @@
   "contacts.navigate": "Navigate to {name}",
   "contacts.share": "Share {name}",
   "contacts.delete": "Delete Contact",
+  "contacts.viewLastVisit": "View the full last visit note for {name}",
   "urgency.normal": "Normal",
   "urgency.urgent": "Urgent",
   "urgency.immediate": "Immediate",
@@ -577,6 +578,8 @@
   "share.chooseDescription": "Choose how to share this contact's details and which visit notes, if any, to include.",
   "visits.noNotes": "No notes",
   "visits.latestOnly": "Most recent note only",
+  "visits.fullNoteTitle": "Last visit note",
+  "visits.noNoteText": "No note was recorded for this visit.",
   "visits.confirmDelete": "Are you sure you want to delete this visit log?",
   "visits.editLog": "Edit Log",
   "visits.editButton": "✏️ Edit",
@@ -1281,7 +1284,7 @@
   "map.zoomIn": "Zoom in",
   "map.zoomOut": "Zoom out",
   "map.closePopup": "Close popup",
-  "release.current.title": "Simplified Goals",
-  "release.current.change1": "Goals are now simpler: choose from 11 goals, mark them complete, or clear them when you no longer want them.",
-  "release.current.change2": "New goals: Sign Up for Auxiliary Pioneer Service with a 12-month Try/Completed table, and Sign Up for Regular Pioneer Service."
+  "release.current.title": "Read the whole last visit note from the contact card",
+  "release.current.change1": "Tap the Last visit area on a contact card to read the complete visit note, then add a visit or close to return to the same place in your list.",
+  "release.current.change2": "Contact cards, the pencil edit button, and the ADD VISIT button work exactly as before."
 }

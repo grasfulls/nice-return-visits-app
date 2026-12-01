@@ -414,6 +414,7 @@
   "contacts.navigate": "Cómo llegar a {name}",
   "contacts.share": "Compartir {name}",
   "contacts.delete": "Eliminar contacto",
+  "contacts.viewLastVisit": "Ver la nota completa de la última visita de {name}",
   "urgency.normal": "Normal",
   "urgency.urgent": "Urgente",
   "urgency.immediate": "Inmediata",
@@ -577,6 +578,8 @@
   "share.chooseDescription": "Elige cómo compartir los datos de este contacto y qué notas de visita incluir, si lo deseas.",
   "visits.noNotes": "Sin notas",
   "visits.latestOnly": "Solo la nota más reciente",
+  "visits.fullNoteTitle": "Última nota de visita",
+  "visits.noNoteText": "No se registró ninguna nota para esta visita.",
   "visits.confirmDelete": "¿Seguro que deseas eliminar este registro de visita?",
   "visits.editLog": "Editar registro",
   "visits.editButton": "✏️ Editar",
@@ -1281,7 +1284,7 @@
   "map.zoomIn": "Acercar",
   "map.zoomOut": "Alejar",
   "map.closePopup": "Cerrar ventana emergente",
-  "release.current.title": "Metas simplificadas",
-  "release.current.change1": "Las metas ahora son más sencillas: elige entre 11 metas, márcalas como completadas o quítalas cuando ya no las quieras.",
-  "release.current.change2": "Nuevas metas: Inscribirse para el servicio de precursor auxiliar con una tabla de 12 meses Intentar/Completado, e Inscribirse para el servicio de precursor regular."
+  "release.current.title": "Lee la nota completa de la última visita desde la tarjeta del contacto",
+  "release.current.change1": "Toca el área de Última visita en la tarjeta de un contacto para leer la nota de visita completa y luego agrega una visita o cierra para volver al mismo lugar de tu lista.",
+  "release.current.change2": "Las tarjetas de contactos, el botón de lápiz para editar y el botón AGREGAR VISITA funcionan exactamente igual que antes."
 }

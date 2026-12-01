@@ -89,11 +89,11 @@ assert.doesNotMatch(help.es, /no aparecerán automáticamente|copias separadas|n
 
 for (const language of ["en", "es"]) {
   const note = locales[language]["release.current.change1"];
-  assert(/Goals|metas/i.test(note), `${language}: What's New names Goals`);
-  assert(/11/.test(note), `${language}: What's New states the eleven available goals`);
-  assert(/complete|completadas/i.test(note), `${language}: What's New describes marking goals complete`);
-  assert(/clear|quítalas/i.test(note), `${language}: What's New describes clearing goals`);
-  assert(!/automatic|automátic/i.test(note), `${language}: no automatic-completion claim`);
+  assert(/Last visit|Última visita/i.test(note), `${language}: What's New names the Last visit area`);
+  assert(/complete visit note|nota de visita completa/i.test(note), `${language}: What's New promises the complete note`);
+  assert(/add a visit|agrega una visita/i.test(note), `${language}: What's New mentions adding a visit`);
+  assert(/same place|mismo lugar/i.test(note), `${language}: What's New describes returning to the same place`);
+  assert(!/automatic|automátic/i.test(note), `${language}: no automatic-behavior claim`);
 }
 
 console.log("PASS bilingual Help clarity, recovery guidance, browser wording, and What's New");

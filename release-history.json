@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.9.101",
+    "en": {
+      "title": "Read the whole last visit note from the contact card",
+      "changes": [
+        "Tap the Last visit area on a contact card to read the complete visit note, then add a visit or close to return to the same place in your list.",
+        "Contact cards, the pencil edit button, and the ADD VISIT button work exactly as before."
+      ]
+    },
+    "es": {
+      "title": "Lee la nota completa de la última visita desde la tarjeta del contacto",
+      "changes": [
+        "Toca el área de Última visita en la tarjeta de un contacto para leer la nota de visita completa y luego agrega una visita o cierra para volver al mismo lugar de tu lista.",
+        "Las tarjetas de contactos, el botón de lápiz para editar y el botón AGREGAR VISITA funcionan exactamente igual que antes."
+      ]
+    }
+  },
+  {
     "version": "0.9.100",
     "en": {
       "title": "Simplified Goals",
